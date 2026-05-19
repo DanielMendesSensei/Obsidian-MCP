@@ -41,6 +41,14 @@ npm run test:mcp:docker
 npm run test:plugin:local
 ```
 
+Configure the MCP server for VS Code at the workspace root:
+
+```text
+.vscode/mcp.json
+```
+
+That workspace file uses `npx -y @dan_cmos/obsidian-vault-mcp` and prompts for the Obsidian bridge token at runtime instead of committing it to git.
+
 ## Local Configuration
 
 The MCP server uses local-only environment variables:
@@ -52,6 +60,15 @@ OBSIDIAN_BRIDGE_PROJECT_ROOT=Central Vault/Example Project
 ```
 
 `OBSIDIAN_BRIDGE_PROJECT_ROOT` is optional and scopes the MCP tools to one stable root inside a shared vault.
+
+If you want workspace-local VS Code MCP setup, the committed `.vscode/mcp.json` already configures:
+
+- `command: "npx"`
+- `args: ["-y", "@dan_cmos/obsidian-vault-mcp"]`
+- `OBSIDIAN_BRIDGE_BASE_URL=http://127.0.0.1:27124`
+- `OBSIDIAN_BRIDGE_TOKEN` via a secure VS Code input prompt
+
+If your Obsidian bridge is not on `127.0.0.1:27124`, edit `.vscode/mcp.json` accordingly. Add `OBSIDIAN_BRIDGE_PROJECT_ROOT` there if you want vault scoping enabled for this workspace.
 
 ## Repository Layout
 
@@ -79,7 +96,7 @@ The MCP server is prepared for npm publication from `apps/obsidian-mcp`.
 - package name: `@dan_cmos/obsidian-vault-mcp`
 - binary: `obsidian-vault-mcp`
 - legacy binary alias: `multify-obsidian-mcp`
-- optional MCP Registry identifier: `io.github.danielmendes/obsidian-vault`
+- optional MCP Registry identifier: `io.github.danielmendessensei/obsidian-vault`
 
 ### Obsidian Plugin
 

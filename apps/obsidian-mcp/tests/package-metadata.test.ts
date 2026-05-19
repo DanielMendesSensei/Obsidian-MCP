@@ -12,11 +12,19 @@ test("package metadata is ready for public npm publication", () => {
   assert.equal(packageJson.private, undefined);
   assert.equal(packageJson.name, "@dan_cmos/obsidian-vault-mcp");
   assert.equal(packageJson.license, "MIT");
-  assert.equal(typeof packageJson.repository, "object");
-  assert.equal(typeof packageJson.homepage, "string");
-  assert.equal(typeof packageJson.bugs, "object");
-  assert.equal(typeof packageJson.mcpName, "string");
-  assert.match(String(packageJson.mcpName), /^io\.github\.[^/]+\/[^/]+$/);
+  assert.deepEqual(packageJson.repository, {
+    type: "git",
+    url: "git+https://github.com/DanielMendesSensei/Obsidian-MCP.git",
+    directory: "apps/obsidian-mcp",
+  });
+  assert.equal(
+    packageJson.homepage,
+    "https://github.com/DanielMendesSensei/Obsidian-MCP/tree/main/apps/obsidian-mcp#readme",
+  );
+  assert.deepEqual(packageJson.bugs, {
+    url: "https://github.com/DanielMendesSensei/Obsidian-MCP/issues",
+  });
+  assert.equal(packageJson.mcpName, "io.github.danielmendessensei/obsidian-vault");
 });
 
 test("published tarball metadata includes required files", () => {

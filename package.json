@@ -5,11 +5,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/danielmendes/obsidian-mcp.git"
+    "url": "git+https://github.com/DanielMendesSensei/Obsidian-MCP.git"
   },
-  "homepage": "https://github.com/danielmendes/obsidian-mcp#readme",
+  "homepage": "https://github.com/DanielMendesSensei/Obsidian-MCP#readme",
   "bugs": {
-    "url": "https://github.com/danielmendes/obsidian-mcp/issues"
+    "url": "https://github.com/DanielMendesSensei/Obsidian-MCP/issues"
   },
   "engines": {
     "node": ">=20"

@@ -7,12 +7,12 @@
   "author": "Daniel Mendes",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/danielmendes/obsidian-mcp.git",
+    "url": "git+https://github.com/DanielMendesSensei/Obsidian-MCP.git",
     "directory": "apps/obsidian-bridge-plugin"
   },
-  "homepage": "https://github.com/danielmendes/obsidian-mcp/tree/main/apps/obsidian-bridge-plugin#readme",
+  "homepage": "https://github.com/DanielMendesSensei/Obsidian-MCP/tree/main/apps/obsidian-bridge-plugin#readme",
   "bugs": {
-    "url": "https://github.com/danielmendes/obsidian-mcp/issues"
+    "url": "https://github.com/DanielMendesSensei/Obsidian-MCP/issues"
   },
   "keywords": [
     "obsidian",

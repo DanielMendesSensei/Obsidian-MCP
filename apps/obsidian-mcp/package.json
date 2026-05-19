@@ -1,6 +1,6 @@
 {
   "name": "@dan_cmos/obsidian-vault-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for an authenticated local Obsidian bridge",
   "type": "module",
   "main": "./dist/index.js",
@@ -8,12 +8,12 @@
   "author": "Daniel Mendes",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/danielmendes/obsidian-mcp.git",
+    "url": "git+https://github.com/DanielMendesSensei/Obsidian-MCP.git",
     "directory": "apps/obsidian-mcp"
   },
-  "homepage": "https://github.com/danielmendes/obsidian-mcp/tree/main/apps/obsidian-mcp#readme",
+  "homepage": "https://github.com/DanielMendesSensei/Obsidian-MCP/tree/main/apps/obsidian-mcp#readme",
   "bugs": {
-    "url": "https://github.com/danielmendes/obsidian-mcp/issues"
+    "url": "https://github.com/DanielMendesSensei/Obsidian-MCP/issues"
   },
   "keywords": [
     "mcp",
@@ -24,7 +24,7 @@
     "llm",
     "ai"
   ],
-  "mcpName": "io.github.danielmendes/obsidian-vault",
+  "mcpName": "io.github.danielmendessensei/obsidian-vault",
   "bin": {
     "obsidian-vault-mcp": "./dist/index.js",
     "multify-obsidian-mcp": "./dist/index.js"

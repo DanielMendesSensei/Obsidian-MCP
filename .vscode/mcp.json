@@ -1,0 +1,21 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "obsidian-bridge-token",
+      "description": "Vault Local Bridge token from the Obsidian plugin",
+      "password": true
+    }
+  ],
+  "servers": {
+    "obsidian-vault": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@dan_cmos/obsidian-vault-mcp"],
+      "env": {
+        "OBSIDIAN_BRIDGE_BASE_URL": "http://127.0.0.1:27124",
+        "OBSIDIAN_BRIDGE_TOKEN": "${input:obsidian-bridge-token}"
+      }
+    }
+  }
+}

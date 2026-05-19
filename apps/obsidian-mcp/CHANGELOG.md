@@ -22,6 +22,13 @@ The format is based on Keep a Changelog, and this package follows Semantic Versi
 
 - Placeholder for security-relevant changes.
 
+## [0.1.1] - 2026-05-19
+
+### Fixed
+
+- Corrected npm package metadata to point to `DanielMendesSensei/Obsidian-MCP` instead of the previous GitHub repository.
+- Aligned the public MCP Registry identifier with the current GitHub owner namespace.
+
 ## [0.1.0] - 2026-05-19
 
 ### Added
