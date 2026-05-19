@@ -8,13 +8,11 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   release:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: apps/obsidian-mcp
 
     steps:
       - name: Check out repository
@@ -27,34 +25,40 @@ jobs:
           registry-url: "https://registry.npmjs.org"
 
       - name: Install dependencies
-        run: npm install --package-lock=false
+        run: npm run setup
 
       - name: Verify tag matches package version
         if: github.event_name == 'push'
         run: |
           TAG_VERSION="${GITHUB_REF_NAME#mcp-v}"
-          PACKAGE_VERSION="$(node -p "require('./package.json').version")"
+          PACKAGE_VERSION="$(node -p "require('./apps/obsidian-mcp/package.json').version")"
           test "$TAG_VERSION" = "$PACKAGE_VERSION"
 
-      - name: Run tests
-        run: npm test
+      - name: Run release validation
+        run: npm_config_cache=/tmp/npm-cache npm run release:check
 
-      - name: Run type checks
-        run: npm run check
-
-      - name: Build package
-        run: npm run build
-
-      - name: Inspect tarball contents
-        run: npm pack --dry-run
+      - name: Check whether version already exists on npm
+        if: github.event_name == 'push'
+        id: npm-version
+        working-directory: apps/obsidian-mcp
+        run: |
+          PACKAGE_NAME="$(node -p "require('./package.json').name")"
+          PACKAGE_VERSION="$(node -p "require('./package.json').version")"
+          if npm view "${PACKAGE_NAME}@${PACKAGE_VERSION}" version >/dev/null 2>&1; then
+            echo "already_published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "already_published=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Create tarball
         if: github.event_name == 'push'
+        working-directory: apps/obsidian-mcp
         run: npm pack
 
       - name: Publish to npm
-        if: github.event_name == 'push'
-        run: npm publish --access public
+        if: github.event_name == 'push' && steps.npm-version.outputs.already_published != 'true'
+        working-directory: apps/obsidian-mcp
+        run: npm publish --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 

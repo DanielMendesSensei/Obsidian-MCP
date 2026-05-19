@@ -7,7 +7,7 @@ This repository contains two deliverables:
 - `apps/obsidian-bridge-plugin`
   `Vault Local Bridge`, an Obsidian desktop plugin that exposes an authenticated localhost bridge to the active vault.
 - `apps/obsidian-mcp`
-  `obsidian-vault-mcp`, an MCP server that talks to that bridge and exposes `obsidian_*` tools for local agents and automation.
+  `@dan_cmos/obsidian-vault-mcp`, an MCP server that talks to that bridge and exposes `obsidian_*` tools for local agents and automation.
 
 ## Why This Repository Exists
 
@@ -76,7 +76,7 @@ The public docs stay as versioned Markdown in `README.md` and `docs/` for now. A
 
 The MCP server is prepared for npm publication from `apps/obsidian-mcp`.
 
-- package name: `obsidian-vault-mcp`
+- package name: `@dan_cmos/obsidian-vault-mcp`
 - binary: `obsidian-vault-mcp`
 - legacy binary alias: `multify-obsidian-mcp`
 - optional MCP Registry identifier: `io.github.danielmendes/obsidian-vault`

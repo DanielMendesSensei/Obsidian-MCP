@@ -7,6 +7,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 
 import { ObsidianBridgeClient } from "./client.js";
+import { packageVersion } from "./version.js";
 
 function textResult(text: string, structuredContent?: Record<string, unknown>) {
   return {
@@ -40,7 +41,7 @@ function summarizeReadResult(result: Record<string, unknown>): string {
 
 export const defaultServerInfo = {
   name: "obsidian-vault",
-  version: "0.1.0",
+  version: packageVersion,
 };
 
 export function registerObsidianTools(server: McpServer, client: ObsidianBridgeClient): McpServer {

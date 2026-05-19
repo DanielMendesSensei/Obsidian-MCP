@@ -34,6 +34,13 @@
     "build:plugin": "npm --prefix apps/obsidian-bridge-plugin run build",
     "prepare:plugin-repo": "npm --prefix apps/obsidian-bridge-plugin run export:public-repo",
     "pack:mcp": "cd apps/obsidian-mcp && npm pack --dry-run",
+    "version:mcp:major": "npm --prefix apps/obsidian-mcp run version:major",
+    "version:mcp:minor": "npm --prefix apps/obsidian-mcp run version:minor",
+    "version:mcp:patch": "npm --prefix apps/obsidian-mcp run version:patch",
+    "version:mcp:premajor": "npm --prefix apps/obsidian-mcp run version:premajor",
+    "version:mcp:preminor": "npm --prefix apps/obsidian-mcp run version:preminor",
+    "version:mcp:prepatch": "npm --prefix apps/obsidian-mcp run version:prepatch",
+    "version:mcp:prerelease": "npm --prefix apps/obsidian-mcp run version:prerelease",
     "release:check": "npm run coverage && npm run test:mcp:docker && npm run check && npm run build && npm run pack:mcp && npm run prepare:plugin-repo"
   }
 }

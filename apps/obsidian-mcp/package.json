@@ -1,5 +1,5 @@
 {
-  "name": "obsidian-vault-mcp",
+  "name": "@dan_cmos/obsidian-vault-mcp",
   "version": "0.1.0",
   "description": "MCP server for an authenticated local Obsidian bridge",
   "type": "module",
@@ -32,7 +32,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=20"
@@ -47,7 +48,14 @@
     "test": "npm run test:prep && npm run test:run",
     "test:coverage": "node ../../scripts/check-node-test-coverage.cjs --cwd . --prepare-script test:prep --tests-dir dist-tests/tests --test-ext .test.js --min-line 90 --min-branch 75 --min-funcs 90",
     "test:prep": "tsc -p tsconfig.test.json",
-    "test:run": "node --test dist-tests/tests/*.test.js"
+    "test:run": "node --test dist-tests/tests/*.test.js",
+    "version:major": "node ../../scripts/version-mcp-release.cjs major",
+    "version:minor": "node ../../scripts/version-mcp-release.cjs minor",
+    "version:patch": "node ../../scripts/version-mcp-release.cjs patch",
+    "version:premajor": "node ../../scripts/version-mcp-release.cjs premajor",
+    "version:preminor": "node ../../scripts/version-mcp-release.cjs preminor",
+    "version:prepatch": "node ../../scripts/version-mcp-release.cjs prepatch",
+    "version:prerelease": "node ../../scripts/version-mcp-release.cjs prerelease"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.18.1",

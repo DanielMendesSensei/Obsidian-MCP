@@ -1,6 +1,6 @@
 # Obsidian Vault MCP
 
-`obsidian-vault-mcp` is an MCP server for an authenticated local Obsidian bridge.
+`@dan_cmos/obsidian-vault-mcp` is an MCP server for an authenticated local Obsidian bridge.
 
 It preserves the existing `obsidian_*` tool contract and `OBSIDIAN_BRIDGE_*` environment variables while allowing each consuming project to scope itself to a stable root inside a shared vault.
 
@@ -16,8 +16,10 @@ It preserves the existing `obsidian_*` tool contract and `OBSIDIAN_BRIDGE_*` env
 From npm:
 
 ```bash
-npm install -g obsidian-vault-mcp
+npm install -g @dan_cmos/obsidian-vault-mcp
 ```
+
+The package currently targets the npm scope `@dan_cmos`.
 
 Or run without a global install from a compatible MCP client:
 
@@ -26,7 +28,7 @@ Or run without a global install from a compatible MCP client:
   "mcpServers": {
     "obsidian-vault": {
       "command": "npx",
-      "args": ["-y", "obsidian-vault-mcp"],
+      "args": ["-y", "@dan_cmos/obsidian-vault-mcp"],
       "env": {
         "OBSIDIAN_BRIDGE_BASE_URL": "http://127.0.0.1:27124",
         "OBSIDIAN_BRIDGE_TOKEN": "<copied-from-plugin>",
@@ -109,6 +111,41 @@ npm run check
 npm run build
 ```
 
+## Semantic Versioning
+
+This package uses semantic versioning for the MCP surface:
+
+- `major`: breaking changes to MCP tool names, environment variables, output contracts, or runtime requirements
+- `minor`: new backward-compatible MCP capabilities
+- `patch`: backward-compatible fixes, packaging fixes, and security fixes
+- prereleases: use `prepatch`, `preminor`, `premajor`, or `prerelease` when you want an `-rc.N` style publish first
+
+Version management commands:
+
+```bash
+npm run version:patch
+npm run version:minor
+npm run version:major
+npm run version:prepatch
+npm run version:preminor
+npm run version:premajor
+npm run version:prerelease
+```
+
+Each command updates:
+
+- `package.json`
+- `src/version.ts`
+- `CHANGELOG.md`
+
 ## Release
 
 This package is released from the monorepo via `.github/workflows/release-mcp.yml`.
+
+Before cutting a release:
+
+```bash
+npm run version:patch   # or minor / major / prerelease
+```
+
+Then review `CHANGELOG.md`, run the repo release gate, and push the matching `mcp-vx.y.z` tag.
