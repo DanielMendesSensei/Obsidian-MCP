@@ -22,8 +22,11 @@ jobs:
       - name: Install dependencies
         run: npm run setup
 
-      - name: Run tests
-        run: npm run test
+      - name: Run coverage
+        run: npm run coverage
+
+      - name: Run MCP backend suite in Docker
+        run: npm run test:mcp:docker
 
       - name: Run type checks
         run: npm run check

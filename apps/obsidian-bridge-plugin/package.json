@@ -31,7 +31,10 @@
     "check": "tsc --noEmit -p tsconfig.json",
     "package:plugin": "node scripts/package-plugin.cjs",
     "export:public-repo": "node scripts/export-public-repo.cjs",
-    "test": "npm run build:dist && node --test tests/*.test.cjs"
+    "test": "npm run build:dist && node --test tests/*.test.cjs",
+    "test:coverage": "npm run test:coverage:overall && npm run test:coverage:bridge",
+    "test:coverage:bridge": "node ../../scripts/check-node-test-coverage.cjs --cwd . --prepare-script build:dist --test-file tests/local-bridge-server.test.cjs --coverage-file dist/http/local-bridge-server.js --min-line 78 --min-branch 67 --min-funcs 80",
+    "test:coverage:overall": "node ../../scripts/check-node-test-coverage.cjs --cwd . --prepare-script build:dist --tests-dir tests --test-ext .test.cjs --min-line 85 --min-branch 70 --min-funcs 88"
   },
   "devDependencies": {
     "@types/node": "^24.3.0",

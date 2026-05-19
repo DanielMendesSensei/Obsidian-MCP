@@ -44,8 +44,10 @@
     "build": "tsc -p tsconfig.json",
     "check": "tsc --noEmit -p tsconfig.json",
     "dev": "tsx src/index.ts",
-    "test": "npm run test:prep && node --test dist-tests/tests/*.test.js",
-    "test:prep": "tsc -p tsconfig.test.json"
+    "test": "npm run test:prep && npm run test:run",
+    "test:coverage": "node ../../scripts/check-node-test-coverage.cjs --cwd . --prepare-script test:prep --tests-dir dist-tests/tests --test-ext .test.js --min-line 90 --min-branch 75 --min-funcs 90",
+    "test:prep": "tsc -p tsconfig.test.json",
+    "test:run": "node --test dist-tests/tests/*.test.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.18.1",

@@ -20,7 +20,12 @@
     "setup:plugin": "npm --prefix apps/obsidian-bridge-plugin install --package-lock=false",
     "test": "npm run test:mcp && npm run test:plugin",
     "test:mcp": "npm --prefix apps/obsidian-mcp test",
+    "test:mcp:docker": "bash ./scripts/test-mcp-docker.sh",
     "test:plugin": "npm --prefix apps/obsidian-bridge-plugin test",
+    "test:plugin:local": "npm --prefix apps/obsidian-bridge-plugin test",
+    "coverage": "npm run coverage:mcp && npm run coverage:plugin",
+    "coverage:mcp": "npm --prefix apps/obsidian-mcp run test:coverage",
+    "coverage:plugin": "npm --prefix apps/obsidian-bridge-plugin run test:coverage",
     "check": "npm run check:mcp && npm run check:plugin",
     "check:mcp": "npm --prefix apps/obsidian-mcp run check",
     "check:plugin": "npm --prefix apps/obsidian-bridge-plugin run check",
@@ -29,6 +34,6 @@
     "build:plugin": "npm --prefix apps/obsidian-bridge-plugin run build",
     "prepare:plugin-repo": "npm --prefix apps/obsidian-bridge-plugin run export:public-repo",
     "pack:mcp": "cd apps/obsidian-mcp && npm pack --dry-run",
-    "release:check": "npm run test && npm run check && npm run build && npm run pack:mcp && npm run prepare:plugin-repo"
+    "release:check": "npm run coverage && npm run test:mcp:docker && npm run check && npm run build && npm run pack:mcp && npm run prepare:plugin-repo"
   }
 }

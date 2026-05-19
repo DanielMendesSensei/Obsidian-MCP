@@ -12,7 +12,8 @@ Source of truth:
 Pre-release checks:
 
 ```bash
-npm run test
+npm run coverage
+npm run test:mcp:docker
 npm run check
 npm run build
 npm run pack:mcp
@@ -25,7 +26,7 @@ Release flow:
 3. Create and push a tag in the format `mcp-vx.y.z`.
 4. The `release-mcp.yml` workflow will:
    - install dependencies
-   - run tests, checks, and build
+   - run coverage, Docker validation, checks, and build
    - inspect the tarball
    - publish the package to npm
    - attach the tarball to a GitHub release
@@ -43,7 +44,7 @@ Source of truth:
 Pre-release checks:
 
 ```bash
-npm run test
+npm run coverage
 npm run check
 npm run build
 ```

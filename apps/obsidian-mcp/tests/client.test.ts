@@ -222,6 +222,88 @@ test("ObsidianBridgeClient resolves basename identifiers inside the configured p
   }
 });
 
+test("ObsidianBridgeClient resolves basename identifiers before patching headings", async () => {
+  const originalFetch = globalThis.fetch;
+  const requests: Array<{ url: string; body: unknown }> = [];
+
+  globalThis.fetch = (async (input: URL | RequestInfo, init?: RequestInit) => {
+    const url = String(input);
+    const body = init?.body ? JSON.parse(String(init.body)) : undefined;
+    requests.push({ url, body });
+
+    if (url.endsWith("/v1/notes/search")) {
+      return createJsonResponse(200, {
+        ok: true,
+        result: {
+          matches: [
+            {
+              note: {
+                path: "Central Vault/Project Alpha/docs/Roadmap.md",
+                basename: "Roadmap",
+              },
+            },
+          ],
+          total: 1,
+        },
+      });
+    }
+
+    if (url.endsWith("/v1/notes/patch-heading")) {
+      return createJsonResponse(200, {
+        ok: true,
+        result: {
+          updated: true,
+          identifier: "Central Vault/Project Alpha/docs/Roadmap.md",
+          heading: "Next Steps",
+          mode: "append",
+        },
+      });
+    }
+
+    throw new Error(`Unexpected request: ${url}`);
+  }) as FetchMock;
+
+  try {
+    const client = new ObsidianBridgeClient({
+      baseUrl: "http://127.0.0.1:27161",
+      token: "test-token",
+      timeoutMs: 5000,
+      projectRoot: "Central Vault/Project Alpha",
+    });
+
+    const result = await client.patchHeading({
+      identifier: "Roadmap",
+      heading: "Next Steps",
+      content: "- ship it",
+      mode: "append",
+    });
+
+    assert.deepEqual(requests, [
+      {
+        url: "http://127.0.0.1:27161/v1/notes/search",
+        body: {
+          query: "Roadmap",
+          folder: "Central Vault/Project Alpha",
+          limit: 200,
+        },
+      },
+      {
+        url: "http://127.0.0.1:27161/v1/notes/patch-heading",
+        body: {
+          identifier: "Central Vault/Project Alpha/docs/Roadmap.md",
+          heading: "Next Steps",
+          content: "- ship it",
+          mode: "append",
+        },
+      },
+    ]);
+
+    assert.equal(result.updated, true);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("ObsidianBridgeClient rejects invalid scoped paths before calling the bridge", async () => {
   const originalFetch = globalThis.fetch;
   let calls = 0;

@@ -34,3 +34,39 @@ test("createSecureToken uses Web Crypto when available", () => {
   assert.equal(typeof token, "string");
   assert.ok(token.length >= 8);
 });
+
+test("createSecureToken falls back to node crypto when Web Crypto is unavailable", () => {
+  let requireCalls = 0;
+
+  const token = createSecureToken(
+    4,
+    (id) => {
+      requireCalls += 1;
+      assert.equal(id, "crypto");
+      return {
+        randomBytes(size) {
+          assert.equal(size, 4);
+          return Uint8Array.from([1, 2, 3, 4]);
+        },
+      };
+    },
+    null,
+  );
+
+  assert.equal(requireCalls, 1);
+  assert.equal(token, Buffer.from([1, 2, 3, 4]).toString("base64url"));
+});
+
+test("createSecureToken fails when no secure random source is available", () => {
+  assert.throws(
+    () =>
+      createSecureToken(
+        4,
+        () => {
+          throw new Error("missing");
+        },
+        null,
+      ),
+    /No secure random source is available/,
+  );
+});

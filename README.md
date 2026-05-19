@@ -33,6 +33,14 @@ npm run check
 npm run build
 ```
 
+Measure coverage and exercise the MCP test suite inside Docker:
+
+```bash
+npm run coverage
+npm run test:mcp:docker
+npm run test:plugin:local
+```
+
 ## Local Configuration
 
 The MCP server uses local-only environment variables:
@@ -56,8 +64,11 @@ docs/
   releasing.md
 scripts/
   install-obsidian-bridge-plugin.sh
-AI_CONTINUATION.md
 ```
+
+## Documentation
+
+The public docs stay as versioned Markdown in `README.md` and `docs/` for now. A MkDocs site is intentionally deferred until the install and release surface stabilizes.
 
 ## Distribution Strategy
 
@@ -84,8 +95,11 @@ This exports a standalone plugin repository into `artifacts/vault-local-bridge-p
 
 - `npm run setup`
 - `npm run test`
+- `npm run coverage`
 - `npm run check`
 - `npm run build`
+- `npm run test:mcp:docker`
+- `npm run test:plugin:local`
 - `npm run prepare:plugin-repo`
 - `npm run release:check`
 
@@ -95,15 +109,18 @@ Per app:
 - `npm --prefix apps/obsidian-mcp run build`
 - `npm --prefix apps/obsidian-mcp run check`
 - `npm --prefix apps/obsidian-mcp test`
+- `npm --prefix apps/obsidian-mcp run test:coverage`
 - `npm --prefix apps/obsidian-bridge-plugin run build`
 - `npm --prefix apps/obsidian-bridge-plugin run check`
 - `npm --prefix apps/obsidian-bridge-plugin test`
+- `npm --prefix apps/obsidian-bridge-plugin run test:coverage`
+- `npm --prefix apps/obsidian-bridge-plugin run test:coverage:bridge`
 - `npm --prefix apps/obsidian-bridge-plugin run export:public-repo`
 
 ## Release Automation
 
 - `.github/workflows/ci.yml`
-  runs test, typecheck, build, standalone plugin export, and MCP tarball inspection
+  runs coverage, MCP backend Docker validation, typecheck, build, standalone plugin export, and MCP tarball inspection
 - `.github/workflows/release-mcp.yml`
   publishes the MCP package on `mcp-v*` tags
 - `.github/workflows/release-plugin.yml`
