@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm run setup
+
+      - name: Run tests
+        run: npm run test
+
+      - name: Run type checks
+        run: npm run check
+
+      - name: Build distributables
+        run: npm run build
+
+      - name: Prepare standalone plugin repo export
+        run: npm run prepare:plugin-repo
+
+      - name: Verify MCP tarball contents
+        run: npm run pack:mcp

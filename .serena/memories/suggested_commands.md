@@ -1,0 +1,12 @@
+# Suggested Commands
+- Root setup: `npm run setup`
+- Root validation: `npm run test`, `npm run check`, `npm run build`
+- MCP app: `npm --prefix apps/obsidian-mcp run build`
+- MCP typecheck: `npm --prefix apps/obsidian-mcp run check`
+- MCP tests: `npm --prefix apps/obsidian-mcp test`
+- MCP dev entrypoint: `npm --prefix apps/obsidian-mcp run dev`
+- Plugin build/package: `npm --prefix apps/obsidian-bridge-plugin run build`
+- Plugin typecheck: `npm --prefix apps/obsidian-bridge-plugin run check`
+- Plugin tests: `npm --prefix apps/obsidian-bridge-plugin test`
+- Install packaged plugin into an Obsidian plugins directory: `scripts/install-obsidian-bridge-plugin.sh <obsidian-plugin-dir>`
+- Useful shell utilities in this Linux environment: `git`, `ls`, `cd`, `find`, `rg`, `sed`, `cat`, `npm`.

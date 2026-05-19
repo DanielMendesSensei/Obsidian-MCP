@@ -1,0 +1,9 @@
+{
+  "id": "vault-local-bridge",
+  "name": "Vault Local Bridge",
+  "version": "0.1.0",
+  "minAppVersion": "1.11.4",
+  "description": "Authenticated localhost bridge for MCP servers and local automation.",
+  "author": "Daniel Mendes",
+  "isDesktopOnly": true
+}

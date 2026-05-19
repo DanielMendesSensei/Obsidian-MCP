@@ -1,0 +1,41 @@
+name: Bug report
+description: Report a reproducible defect in the bridge plugin, MCP server, or release flow.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What broke?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include exact commands, config snippets, or note paths when relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Node version, OS, Obsidian version, and MCP client if relevant.
+      placeholder: |
+        Node:
+        OS:
+        Obsidian:
+        MCP client:
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Paste only non-sensitive diagnostics.
